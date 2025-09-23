@@ -15,6 +15,7 @@
     "components": "@/components",
     "utils": "@/lib/utils",
     "ui": "@/components/ui",
+    "feature": "@/components/feature",
     "lib": "@/lib",
     "hooks": "@/hooks"
   },
