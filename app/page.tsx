@@ -1,103 +1,162 @@
+import AppHeader from "@/components/feature/AppHeader";
+import AppSidebar from "@/components/feature/AppSidebar";
+import OverviewCard from "@/components/feature/OverviewCard";
+import PerformanceOverviewChart from "@/components/feature/PerformanceOverviewChart";
+import SaleStatsCardByCountry from "@/components/feature/SaleStatsCardByCountry";
+import TeamMembersCard from "@/components/feature/TeamMembersCard";
+import TopProductsTable from "@/components/feature/TopProductsTable";
+import { salesByCountryData } from "@/lib/data";
+import {
+  DotIcon,
+  NotepadTextIcon,
+  PlaneLandingIcon,
+  RefreshCwIcon,
+  StoreIcon,
+  TruckIcon,
+} from "lucide-react";
+import Link from "next/link";
 import Image from "next/image";
+import GlobeImage from "@/public/globe.svg";
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const salesData = salesByCountryData;
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
+  return (
+    <div className="grid grid-cols-[300px_1fr] p-3">
+      <aside className="py-4 px-3 bg-gray-100 rounded-lg">
+        <AppSidebar />
+      </aside>
+
+      <section className="grid grid-rows-[80px_1fr] px-3 z-0">
+        <AppHeader />
+
+        <main className=" space-y-8 py-4">
+          <div className="flex justify-between items-center gap-5">
+            <div className="flex gap-3">
+              <Image src={GlobeImage} alt="store logo" className="size-10" />
+
+              <div className="grid space-y-1">
+                <h4 className="text-2xl font-semibold">HealthMart</h4>
+                <p className="text-gray-500 leading-none text-sm">24 Members</p>
+              </div>
+            </div>
+
+            <div className="flex gap-3">
+              <span className="uppercase text-muted-foreground text-sm">
+                #store overview
+              </span>
+              <DotIcon className="text-muted-foreground" />
+
+              <span className="text-muted-foreground text-sm inline-flex items-center flex-nowrap">
+                Updated:
+                <span className="font-medium text-gray-500 flex items-center gap-2">
+                  <span>{new Date().toLocaleTimeString()}</span>
+                  <RefreshCwIcon
+                    color="var(--color-blue-500)"
+                    absoluteStrokeWidth={false}
+                    size={15}
+                  />
+                </span>
+              </span>
+            </div>
+          </div>
+          <div className="flex gap-3">
+            <OverviewCard
+              title="Orders Provided"
+              icon={<NotepadTextIcon />}
+              dataItems={[
+                { label: "Processing", value: 210 },
+                { label: "Processed", value: 109 },
+              ]}
+              className="flex-1"
             />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+            <OverviewCard
+              title="Store Product"
+              icon={<StoreIcon />}
+              dataItems={[
+                { label: "Total", value: "3.4K" },
+                { label: "Sold out", value: 352 },
+              ]}
+              className="flex-1"
+            />
+            <OverviewCard
+              title="Orders Imported"
+              icon={<PlaneLandingIcon />}
+              dataItems={[
+                { label: "New", value: 176 },
+                { label: "Total", value: 315 },
+              ]}
+              className="flex-1"
+            />
+            <OverviewCard
+              title="Orders Dispatched"
+              icon={<TruckIcon />}
+              dataItems={[
+                { label: "Total", value: 256 },
+                { label: "Return", value: 49 },
+              ]}
+              className="flex-1"
+            />
+          </div>
+          <div className="grid items-start justify-start grid-cols-1 md:grid-cols-[3fr_5fr] gap-8">
+            <div className="grid space-y-3">
+              <div className="flex items-center justify-between">
+                <h4 className="text-2xl font-semibold leading-none">
+                  Sales by Country
+                </h4>
+                <Link
+                  href="#"
+                  className="text-muted-foreground text-sm font-medium"
+                >
+                  View All
+                </Link>
+              </div>
+
+              <div className="flex flex-wrap gap-3">
+                {salesData.map((data) => (
+                  <SaleStatsCardByCountry key={data.countryName} {...data} />
+                ))}
+              </div>
+            </div>
+
+            <div className="grid space-y-3">
+              <div className="flex items-center justify-between">
+                <h4 className="text-2xl font-semibold leading-none">
+                  Performance Overview
+                </h4>
+                <Link
+                  href="#"
+                  className="text-muted-foreground text-sm font-medium"
+                >
+                  View All
+                </Link>
+              </div>
+
+              <PerformanceOverviewChart />
+            </div>
+          </div>
+
+          <div className="grid items-start justify-start grid-cols-1 md:grid-cols-[8fr_4fr] gap-8">
+            <div className="grid space-y-3">
+              <div className="flex items-center justify-between">
+                <h4 className="text-2xl font-semibold leading-none">
+                  Top Product sales
+                </h4>
+                <Link
+                  href="#"
+                  className="text-muted-foreground text-sm font-medium"
+                >
+                  View All
+                </Link>
+              </div>
+
+              <TopProductsTable />
+            </div>
+
+            <TeamMembersCard />
+          </div>
+        </main>
+      </section>
     </div>
   );
 }
