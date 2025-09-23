@@ -3,12 +3,12 @@ import {
   Table,
   TableBody,
   TableCell,
-  TableHeader,
   TableRow,
 } from "../ui/table";
 import { Button } from "../ui/button";
 import { MoveUpRightIcon } from "lucide-react";
 import { Badge } from "../ui/badge";
+import Image from "next/image";
 
 export default function TopProductsTable() {
   return (
@@ -20,10 +20,12 @@ export default function TopProductsTable() {
             className="group hover:shadow-lg"
           >
             <TableCell>
-              <img
+              <Image
                 src={product.productImage}
                 alt={`Image of product: ${product.name}`}
                 className="rounded-lg size-8 mx-auto"
+                width={32}
+                height={32}
               />
             </TableCell>
             <TableCell>

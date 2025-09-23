@@ -3,14 +3,16 @@ import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { Button } from "../ui/button";
 import { MailIcon, PhoneIcon } from "lucide-react";
 import { teamMembers } from "@/lib/data";
-import Image from 'next/image'
+import Image from "next/image";
 
 export default function TeamMembersCard() {
   return (
     <Card className="shadow-none">
       <CardContent>
         <CardHeader className="px-0 mx-0">
-          <CardTitle className="text-2xl mb-4 px-0 mx-0">Team Members</CardTitle>
+          <CardTitle className="text-2xl mb-4 px-0 mx-0">
+            Team Members
+          </CardTitle>
         </CardHeader>
 
         <ul className="space-y-2">
@@ -19,7 +21,13 @@ export default function TeamMembersCard() {
               <li key={indx} className="flex gap-2 items-center">
                 <div className="inline-flex gap-1">
                   {/* Image */}
-                  <img src={member.image} alt={member.name} className="rounded-xl size-10" />
+                  <Image
+                    src={member.image}
+                    alt={member.name}
+                    width={40}
+                    height={40}
+                    className="rounded-xl size-10"
+                  />
 
                   <div className="grid space-y-1">
                     {/* name */}

@@ -23,7 +23,7 @@ import {
 import { Separator } from "../ui/separator";
 import { cn } from "@/lib/utils";
 
-export default function AppHeader({ className }: { className: string }) {
+export default function AppHeader({ className }: { className?: string }) {
   const currentDate = new Date().toDateString();
 
   return (

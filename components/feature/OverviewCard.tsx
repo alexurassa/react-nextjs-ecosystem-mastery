@@ -10,7 +10,7 @@ export type OverviewCardData = {
 };
 
 export default function OverviewCard({
-  icon,
+  icon: Icon,
   title,
   dataItems,
   className,
@@ -30,7 +30,7 @@ export default function OverviewCard({
       <CardContent className="grid space-y-3">
         <div className="flex items-center space-between gap-3">
           <div className="p-2 rounded-full outline-ring group-hover:bg-blue-500 group-hover:drop-shadow-lg group-hover:drop-shadow-blue-100 group-hover:text-white">
-            {icon}
+            <Icon />
           </div>
           <span className="text-lg font-semibold">{title}</span>
         </div>
@@ -43,7 +43,6 @@ export default function OverviewCard({
               <div key={indx} className="grid gap-y-2">
                 <div className="font-bold text-xl"> {item.value} </div>
                 <div className="font-medium text-muted-foreground text-xs">
-                  {" "}
                   {item.label}{" "}
                 </div>
               </div>

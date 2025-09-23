@@ -53,37 +53,37 @@ export default function Home() {
       <div className="flex gap-3">
         <OverviewCard
           title="Orders Provided"
-          icon={<NotepadTextIcon />}
+          icon={NotepadTextIcon}
           dataItems={[
-            { label: "Processing", value: 210 },
-            { label: "Processed", value: 109 },
+            { label: "Processing", value: "210" },
+            { label: "Processed", value: "109" },
           ]}
           className="flex-1"
         />
         <OverviewCard
           title="Store Product"
-          icon={<StoreIcon />}
+          icon={StoreIcon}
           dataItems={[
             { label: "Total", value: "3.4K" },
-            { label: "Sold out", value: 352 },
+            { label: "Sold out", value: "352" },
           ]}
           className="flex-1"
         />
         <OverviewCard
           title="Orders Imported"
-          icon={<PlaneLandingIcon />}
+          icon={PlaneLandingIcon}
           dataItems={[
-            { label: "New", value: 176 },
-            { label: "Total", value: 315 },
+            { label: "New", value: "176" },
+            { label: "Total", value: "315" },
           ]}
           className="flex-1"
         />
         <OverviewCard
           title="Orders Dispatched"
-          icon={<TruckIcon />}
+          icon={TruckIcon}
           dataItems={[
-            { label: "Total", value: 256 },
-            { label: "Return", value: 49 },
+            { label: "Total", value: "256" },
+            { label: "Return", value: "49" },
           ]}
           className="flex-1"
         />
