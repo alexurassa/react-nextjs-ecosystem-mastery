@@ -23,15 +23,16 @@ import {
 
 export default function AppSidebar() {
   return (
-    <div className="h-full grid space-y-4 overflow-y-auto">
-      <div>
-        <Image
-          src={ShopwaveImage}
-          alt="shopwave logo"
-          className="w-48 h-auto mb-3 sticky-top top-0 z-10"
-        />
+    <div className="h-full flex flex-col space-y-4">
+      <Image
+        src={ShopwaveImage}
+        alt="shopwave logo"
+        className="w-48 h-auto mb-3 sticky top-0 z-10 bg-inherit"
+      />
 
-        <Command className="z-0">
+      <div className="flex-1 overflow-y-auto z-0 pr-2 ">
+        <div className="h-full flex flex-col space-y-6 ">
+              <Command className="max-h-[600px] min-h-[400px]">
           <CommandInput placeholder="Search" />
 
           <CommandList className="overflow-y-auto">
@@ -73,28 +74,29 @@ export default function AppSidebar() {
             </CommandGroup>
           </CommandList>
         </Command>
-      </div>
 
-      {/* others */}
-      <div className="mt-auto grid gap-y-5 px-3">
-        <span className="uppercase text-muted-foreground text-xs font-semibold">
-          others
-        </span>
+        {/* others */}
+        <div className="mt-auto grid gap-y-5 px-3">
+          <span className="uppercase text-muted-foreground text-xs font-semibold">
+            others
+          </span>
 
-        <ul className="grid gap-y-6 font-medium text-sm text-gray-500">
-          <li className="inline-flex gap-3 items-center">
-            <MessageCircleQuestionMark />
-            Get Help
-          </li>
-          <li className="inline-flex gap-3 items-center">
-            <SettingsIcon />
-            Settings
-          </li>
-          <li className="inline-flex gap-3 items-center">
-            <LogOutIcon />
-            Log out
-          </li>
-        </ul>
+          <ul className="grid gap-y-6 font-medium text-sm text-gray-500">
+            <li className="inline-flex gap-3 items-center">
+              <MessageCircleQuestionMark />
+              Get Help
+            </li>
+            <li className="inline-flex gap-3 items-center">
+              <SettingsIcon />
+              Settings
+            </li>
+            <li className="inline-flex gap-3 items-center">
+              <LogOutIcon />
+              Log out
+            </li>
+          </ul>
+        </div>
+        </div>
       </div>
     </div>
   );

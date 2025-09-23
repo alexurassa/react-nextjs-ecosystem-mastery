@@ -21,13 +21,14 @@ import {
   DropdownMenuTrigger,
 } from "../ui/dropdown-menu";
 import { Separator } from "../ui/separator";
+import { cn } from "@/lib/utils";
 
-export default function AppHeader() {
+export default function AppHeader({ className }: { className: string }) {
   const currentDate = new Date().toDateString();
 
   return (
-    <header className="sticky top-0 z-[100]! bg-white dark:bg-slate-600">
-      <div className="h-full w-full flex items-center flex-nowrap justify-between">
+    <header className={cn("bg-white dark:bg-slate-600 h-full w-full px-4", className)}>
+      <div className="h-full flex items-center flex-nowrap justify-between">
         <Breadcrumb className="font-medium">
           <BreadcrumbList>
             <BreadcrumbItem>
@@ -65,7 +66,11 @@ export default function AppHeader() {
 
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <div className="flex items-center gap-1 hover:cursor-pointer" role="button" aria-label="open account actions menu">
+              <div
+                className="flex items-center gap-1 hover:cursor-pointer"
+                role="button"
+                aria-label="open account actions menu"
+              >
                 <Avatar>
                   <AvatarImage src=""></AvatarImage>
                   <AvatarFallback>CY</AvatarFallback>

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
+import AppSidebar from "@/components/feature/AppSidebar";
+import AppHeader from "@/components/feature/AppHeader";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,10 +28,23 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased overflow-hidden flex h-screen`}
       >
+        <aside className="h-screen py-4 pl-3 bg-gray-100 rounded-lg w-[300px]">
+          <AppSidebar />
+        </aside>
+
+        <section className=" flex-1 overflow-hidden">
+          <div className="flex flex-col h-screen">
+            <nav className="h-[80px] sticky top-0 z-10">
+              <AppHeader />
+            </nav>
+
+            <main className="flex-1 overflow-auto z-0 px-4">{children}</main>
+          </div>
+        </section>
+
         <Toaster position="bottom-right" />
-        {children}
       </body>
     </html>
   );
