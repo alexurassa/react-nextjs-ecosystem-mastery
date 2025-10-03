@@ -1,103 +1,151 @@
-import Image from "next/image";
+"use client";
+import { Card, CardContent } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
+import { motion, Variants, AnimatePresence } from "framer-motion";
+import { useState } from "react";
+import SpringDemo from "./SpringDemo";
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+    <div className="h-screen w-screen flex items-center justify-center ">
+      <SpringDemo />
     </div>
+  );
+}
+
+export function ExitAnimationDemo() {
+  const [isVisible, setIsVisible] = useState<boolean>(false);
+
+  return (
+    <div className="grid space-y-2">
+      <AnimatePresence>
+        {isVisible ? (
+          <motion.div
+            className="size-12 bg-sky-600 rounded-lg"
+            initial={{ opacity: 0, scale: 0 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0 }}
+            key={"animationBox"}
+          ></motion.div>
+        ) : null}
+      </AnimatePresence>
+
+      <motion.button
+        whileTap={{ y: 10, transition: { duration: 0.2, ease: "linear" } }}
+        className="bg-sky-600 rounded-lg py-2 px-4 w-[70px] text-white"
+        onClick={() => setIsVisible((prev) => !prev)}
+      >
+        {isVisible ? "Hide" : "Show"}
+      </motion.button>
+    </div>
+  );
+}
+
+export function ScrollProgressAnimation() {
+  <main className="relative h-screen w-screen">
+    <motion.div
+      style={{ scaleX: scrollYProgress }}
+      className="fixed w-full top-0 left-0 right-0 h-3 mb-5 bg-rose-500 origin-[0]"
+    ></motion.div>
+    <ScrollAnimationDemo />
+  </main>;
+}
+
+export function ToggleSwitchDemo() {
+  const [isOn, setIsOn] = useState(false);
+  const toggleSwitch = () => setIsOn((prev) => !prev);
+
+  return (
+    <button
+      className={cn(
+        "bg-pink-200 h-12 w-20 rounded-full p-2 flex",
+        isOn ? "justify-end" : "justify-start",
+        "hover:cursor-pointer"
+      )}
+      onClick={toggleSwitch}
+    >
+      <motion.div
+        className="h-full aspect-square rounded-full bg-pink-500"
+        layout
+        transition={{ type: "spring", visualDuration: 0.2, bounce: 0.3 }}
+      ></motion.div>
+    </button>
+  );
+}
+
+export function ScrollAnimationDemo() {
+  const leftToRightAnimation = {
+    initial: { opacity: 0, x: -150 },
+    inView: { opacity: 1, x: 0, transition: { delay: 0.2, duration: 0.3 } },
+  };
+  const rightToLeftAnimation = {
+    initial: { opacity: 0, x: 150 },
+    inView: { opacity: 1, x: 0, transition: { delay: 0.2, duration: 0.3 } },
+  };
+
+  return (
+    <div>
+      {Array.from({ length: 50 }).map((_, indx) => (
+        <Card key={indx} className="max-w-sm mx-auto mb-5">
+          <CardContent className="grid grid-cols-2 gap-8">
+            <motion.div
+              whileInView={"inView"}
+              initial="initial"
+              variants={leftToRightAnimation}
+              viewport={{ once: true }}
+              className="text-lg font-medium"
+            >
+              Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quidem,
+              ipsam? Necessitatibus iure illum alias voluptates neque quos
+              corrupti temporibus, excepturi nam, minus veritatis quod voluptas
+              delectus numquam reprehenderit, ducimus facere.
+            </motion.div>
+
+            <motion.div
+              whileInView={"inView"}
+              initial="initial"
+              variants={rightToLeftAnimation}
+              viewport={{ once: true }}
+              className="text-lg font-medium"
+            >
+              Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quidem,
+              ipsam? Necessitatibus iure illum alias voluptates neque quos
+              corrupti temporibus, excepturi nam, minus veritatis quod voluptas
+              delectus numquam reprehenderit, ducimus facere.
+            </motion.div>
+          </CardContent>
+        </Card>
+      ))}
+    </div>
+  );
+}
+
+function MyButton() {
+  const btnAnimation: Variants = {
+    hover: {
+      scale: 1.1,
+      backgroundColor: "var(--color-rose-600)",
+    },
+    focus: {
+      scale: 0.95,
+      backgroundColor: "var(--color-rose-700)",
+      borderColor: "var(--color-white)",
+    },
+    tap: {
+      scale: 1.1,
+      backgroundColor: "var(--color-rose-600)",
+      transition: { duration: 0.5 },
+    },
+  };
+  return (
+    <motion.button
+      variants={btnAnimation}
+      whileTap={"tap"}
+      whileHover="hover"
+      whileFocus={"focus"}
+      className="bg-rose-500 text-2xl font-medium px-5 py-3 text-white rounded-lg border-2 border-rose-500"
+    >
+      Click me
+    </motion.button>
   );
 }
