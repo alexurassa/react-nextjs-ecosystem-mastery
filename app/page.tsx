@@ -1,37 +1,16 @@
 "use client";
 
 import React from "react";
-import PersonStateDemo from "./person-store-demo";
-import Counter from "./counter";
-import UserStoreDemo from "./user-store";
+import SubscriptionForm from "./forms/subscription-form";
 
 const AppHome: React.FC = () => {
   return (
     <>
-      <UserStoreDemo />
+      <div className="min-h-screen w-full  py-10 flex justify-center items-start">
+        <SubscriptionForm />
+      </div>
     </>
   );
 };
-
-// const AppHome: React.FC = () => {
-//   const queryClient = new QueryClient({
-//     defaultOptions: {
-//       queries: {
-//         retryDelay: (attemptIdx) => Math.min(1000 * 2 ** attemptIdx, 30_000),
-//         enabled: false,
-//         placeholderData: keepPreviousData,
-//       },
-//     },
-//   });
-//   return (
-//     <>
-//       <QueryClientProvider client={queryClient}>
-//         <ReactQueryDevtools initialIsOpen={true} />
-//         <Todos />
-//       </QueryClientProvider>
-
-//     </>
-//   );
-// };
 
 export default AppHome;
