@@ -1,15 +1,9 @@
 import * as z from "zod";
-import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm, Controller } from "react-hook-form";
 import React from "react";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import {
   Field,
   FieldContent,
@@ -22,7 +16,6 @@ import {
   FieldSet,
   FieldTitle,
 } from "@/components/ui/field";
-import { Button } from "@/components/ui/button";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import {
   Select,
@@ -71,81 +64,70 @@ const billingPeriods = [
 
 const formSchema = z.object({
   plan: z
-    .string({ error: "Please select subscription plan" })
-    .min(1, "Please select subscription plan")
-    .refine(
-      (val) => plans.map((plan) => plan.id).includes(val),
-      "Please select a valid subscription plan"
-    ),
+    .string({ error: "Please select a subscription plan" })
+    .min(1, "Please select a subscription plan"),
   billingPeriod: z
-    .string({ error: "Please select billing period" })
-    .min(1, "Please select billing period")
-    .refine(
-      (val) => billingPeriods.map((p) => p.id).includes(val),
-      "Please select a valid billing period"
+    .string({ error: "Please select a billing period" })
+    .min(1, "Please select a billing period")
+    .refine((val: string) =>
+      billingPeriods.map((p) => p.id).some((period) => period === val)
     ),
   addons: z
-    .array(z.string(), { error: "Please select a valid addon" })
-    .min(1, "Please select at least one add-on")
-    .max(3, "A maximum of 3 addons are allowed")
-    .refine((val: string[]) =>
-      val.every((addon) => addons.some((a) => addon === a))
+    .array(z.string())
+    .min(1, "Please select at least one addon")
+    .max(3, "You can only select up to 3 addons")
+    .refine(
+      (selectedAddons: string[]) =>
+        selectedAddons.every((selectedAddon) =>
+          addons.some((addon) => addon.id === selectedAddon)
+        ),
+      { error: "You have selected an invalid addon" }
     ),
   emailNotifications: z.boolean(),
 });
 
 const SubscriptionForm: React.FC = () => {
-  const formId = "subscription-form";
+  const formId = "subscripton-form";
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      plan: "",
-      billingPeriod: "",
       addons: [],
+      billingPeriod: "",
       emailNotifications: true,
+      plan: "",
     },
   });
 
   const onSubmit = (data: z.infer<typeof formSchema>) => {
-    // do something with the ata
     console.log(data);
   };
 
   return (
     <Card className="w-full sm:max-w-md">
-      <CardHeader>
-        <CardTitle>Let&apos;s do it.</CardTitle>
-        <CardDescription>
-          Manage your subscription information here.
-        </CardDescription>
-      </CardHeader>
-
       <CardContent>
-        <form onSubmit={form.handleSubmit(onSubmit)} id={formId}>
+        <form id={formId} onSubmit={form.handleSubmit(onSubmit)} method="POST">
           <FieldGroup>
+            {/* subscription plan */}
             <Controller
-              name="plan"
               control={form.control}
+              name="plan"
               render={({ field, fieldState }) => (
                 <FieldSet data-invalid={fieldState.invalid}>
                   <FieldLegend>Subscription plan</FieldLegend>
                   <FieldDescription>
-                    Choose plan that suites your needs.
+                    Choose a plan that best suites your needs.
                   </FieldDescription>
-
                   <RadioGroup
-                    name={field.name}
                     value={field.value}
                     onValueChange={field.onChange}
-                    aria-invalid={fieldState.invalid}
+                    name={field.name}
                   >
-                    {plans.map((plan, indx) => (
+                    {plans.map((plan) => (
                       <FieldLabel
-                      
                         key={plan.id}
-                        htmlFor={`${formId}-plan-${indx}`}
+                        htmlFor={`${formId}-plan-${plan.id}`}
                       >
-                        <Field  orientation={"horizontal"}>
+                        <Field orientation={"horizontal"}>
                           <FieldContent>
                             <FieldTitle> {plan.title} </FieldTitle>
                             <FieldDescription>
@@ -154,8 +136,9 @@ const SubscriptionForm: React.FC = () => {
                           </FieldContent>
 
                           <RadioGroupItem
+                            aria-invalid={fieldState.invalid}
                             value={plan.id}
-                            id={`${formId}.plan.${indx}`}
+                            id={`${formId}-plan-${plan.id}`}
                           />
                         </Field>
                       </FieldLabel>
@@ -168,27 +151,36 @@ const SubscriptionForm: React.FC = () => {
                 </FieldSet>
               )}
             />
-            <FieldSeparator />
 
+            <FieldSeparator className="my-3" />
+
+            {/* billing period */}
             <Controller
-              name="billingPeriod"
               control={form.control}
+              name="billingPeriod"
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
-                  <FieldTitle>Select billing period</FieldTitle>
+                  <FieldLegend>Billing Period</FieldLegend>
                   <FieldDescription>
-                    Choose how often you want to be billed
+                    Select how often you want to be billed
                   </FieldDescription>
 
-                  <Select value={field.value} onValueChange={field.onChange}>
-                    <SelectTrigger className="min-w-[250px]">
-                      <SelectValue placeholder={"Select..."} />
+                  <Select
+                    name={field.name}
+                    value={field.value}
+                    onValueChange={field.onChange}
+                  >
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select..." />
                     </SelectTrigger>
 
                     <SelectContent>
-                      {billingPeriods.map((period) => (
-                        <SelectItem key={period.id} value={period.id}>
-                          {period.title}
+                      {billingPeriods.map((billingPeriod) => (
+                        <SelectItem
+                          key={billingPeriod.id}
+                          value={billingPeriod.id}
+                        >
+                          {billingPeriod.title}
                         </SelectItem>
                       ))}
                     </SelectContent>
@@ -200,45 +192,48 @@ const SubscriptionForm: React.FC = () => {
                 </Field>
               )}
             />
-            <FieldSeparator />
 
+            <FieldSeparator className="my-3" />
+
+            {/* Addons */}
             <Controller
-              name="addons"
               control={form.control}
+              name="addons"
               render={({ field, fieldState }) => (
-                <FieldSet>
+                <FieldSet data-slot="checkbox-group">
                   <FieldLegend>Add-ons</FieldLegend>
                   <FieldDescription>
-                    Choose additional features that you may like
+                    Please select at least one additional feature that you would
+                    like
                   </FieldDescription>
 
-                  <FieldGroup data-slot="checkbox-group">
-                    {addons.map((addon, indx) => (
-                      <Field
+                  <FieldGroup data-invalid={fieldState.invalid}>
+                    {addons.map((addon) => (
+                      <FieldLabel
+                        htmlFor={`${formId}-addons-${addon.id}`}
                         key={addon.id}
-                        data-invalid={fieldState.invalid}
-                        orientation={"horizontal"}
                       >
-                        <Checkbox
-                          id={`${formId}-addons-${indx}`}
-                          aria-invalid={fieldState.invalid}
-                          name={field.name}
-                          checked={field.value.includes(addon.id)}
-                          onCheckedChange={(checked) => {
-                            const newValue = checked
-                              ? [...field.value, addon.id]
-                              : field.value.filter((val) => val != addon.id);
-                            field.onChange(newValue);
-                            field.onBlur();
-                          }}
-                        />
-                        <FieldContent>
-                          <FieldTitle> {addon.title} </FieldTitle>
-                          <FieldDescription>
-                            {addon.description}
-                          </FieldDescription>
-                        </FieldContent>
-                      </Field>
+                        <Field orientation={"horizontal"}>
+                          <Checkbox
+                            id={`${formId}-addons-${addon.id}`}
+                            checked={field.value.includes(addon.id)}
+                            onCheckedChange={(checked) => {
+                              const newValue = checked
+                                ? [...field.value, addon.id]
+                                : field.value.filter((val) => val !== addon.id);
+                              field.onChange(newValue);
+                              field.onBlur();
+                            }}
+                            aria-invalid={fieldState.invalid}
+                          />
+                          <FieldContent>
+                            <FieldTitle>{addon.title}</FieldTitle>
+                            <FieldDescription>
+                              {addon.description}
+                            </FieldDescription>
+                          </FieldContent>
+                        </Field>
+                      </FieldLabel>
                     ))}
                   </FieldGroup>
 
@@ -248,10 +243,13 @@ const SubscriptionForm: React.FC = () => {
                 </FieldSet>
               )}
             />
-            <FieldSeparator />
+
+            <FieldSeparator className="my-3" />
+
+            {/* email notifications */}
             <Controller
-              name="emailNotifications"
               control={form.control}
+              name="emailNotifications"
               render={({ field, fieldState }) => (
                 <Field
                   data-invalid={fieldState.invalid}
@@ -260,7 +258,8 @@ const SubscriptionForm: React.FC = () => {
                   <FieldContent>
                     <FieldTitle>Email Notifications</FieldTitle>
                     <FieldDescription>
-                      Enable email notifications to receive updates emails.
+                      Enable email notifications to get important updates
+                      regarding to your subscription
                     </FieldDescription>
 
                     {fieldState.invalid && (
@@ -269,10 +268,11 @@ const SubscriptionForm: React.FC = () => {
                   </FieldContent>
 
                   <Checkbox
-                    id={`${formId}-email-notifications`}
-                    aria-invalid={fieldState.invalid}
-                    checked={field.value}
                     onCheckedChange={field.onChange}
+                    checked={field.value}
+                    aria-invalid={fieldState.invalid}
+                    id={`${formId}-emailNotifications`}
+                    name={field.name}
                   />
                 </Field>
               )}
@@ -281,19 +281,13 @@ const SubscriptionForm: React.FC = () => {
         </form>
       </CardContent>
 
-      <CardFooter>
-        <Field orientation={"horizontal"}>
-          <Button
-            type="button"
-            variant={"outline"}
-            onClick={() => form.reset()}
-          >
-            Reset
-          </Button>
-          <Button form={formId} type="submit">
-            Save
-          </Button>
-        </Field>
+      <CardFooter className="gap-3">
+        <Button variant="outline" type="button" onClick={form.reset}>
+          Reset
+        </Button>
+        <Button form={formId} type="submit">
+          Save
+        </Button>
       </CardFooter>
     </Card>
   );
